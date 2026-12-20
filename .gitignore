@@ -1,0 +1,23 @@
+# Documentation (local only)
+Doc/
+
+# Dependencies & Build
+node_modules/
+Code/node_modules/
+Code/.next/
+Code/out/
+Code/build/
+
+# Environment variables
+.env
+.env.local
+.env*.local
+Code/.env
+Code/.env.local
+Code/.env*.local
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
