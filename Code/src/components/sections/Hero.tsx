@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { ArrowDown, Github, Code2, Mail, Sparkles } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
-import { HeroScene } from "@/components/three/HeroScene";
 import { MeltingTransition } from "@/components/animations/MeltingTransition";
 import { scrollToSection } from "@/lib/utils";
+
+const HeroScene = dynamic(
+  () => import("@/components/three/HeroScene").then((m) => m.HeroScene),
+  { ssr: false }
+);
 
 interface HeroProps {
   isDark: boolean;
