@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 
-if not exist "node_modules" (
+if not exist "node_modules\.bin\next.cmd" (
   echo Installing dependencies...
   call npm install
 )
