@@ -26,7 +26,7 @@ export function useDevicePerformance() {
   return {
     isMobile,
     supportsWebGL,
-    dpr: isMobile ? [1, 1.5] : ([1, 2] as [number, number]),
+    dpr: (isMobile ? [1, 1.5] : [1, 2]) as [number, number],
     particleCount: isMobile ? 16 : 40,
   };
 }
