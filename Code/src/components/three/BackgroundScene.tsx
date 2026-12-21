@@ -58,8 +58,8 @@ function FloatingBackgroundGroup({
       {/* Floating Pastel Ice Cream Cones & Scoops */}
       <Float speed={1.2} rotationIntensity={0.3} floatIntensity={0.5}>
         <IceCreamCone
-          position={[3.5, 1.1, -2.6]}
-          scale={0.52}
+          position={[4.2, 1.3, -3.0]}
+          scale={0.48}
           flavorColor={isDark ? "#FF9BC1" : "#A9C9FF"}
         />
       </Float>

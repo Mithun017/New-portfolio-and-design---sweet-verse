@@ -69,7 +69,7 @@ export function HeroScene({ isDark = false, onMochiFiveClicks }: HeroSceneProps)
       <Canvas
         shadows
         dpr={dpr}
-        camera={{ position: [0, 0.35, 6.2], fov: 40 }}
+        camera={{ position: [0, 0.25, 6.8], fov: 38 }}
         gl={{ antialias: true, alpha: true }}
       >
         <Suspense fallback={null}>
@@ -106,23 +106,23 @@ export function HeroScene({ isDark = false, onMochiFiveClicks }: HeroSceneProps)
           {/* Floating Ice Cream Cone */}
           <Float speed={reducedMotion ? 0 : 1.8} rotationIntensity={0.2} floatIntensity={0.4}>
             <IceCreamCone
-              position={[1.75, 0.25, -0.3]}
-              scale={0.65}
+              position={[1.38, 0.2, -0.2]}
+              scale={0.58}
               flavorColor={FLAVOR_CYCLE[flavorIndex]}
               onCherryClick={() => setFlavorIndex((prev) => (prev + 1) % FLAVOR_CYCLE.length)}
             />
           </Float>
 
-          {/* Miniature Pastel Laptop */}
+          {/* Miniature Pastel Laptop (kept well inside the canvas with glowing screen) */}
           <Float speed={reducedMotion ? 0 : 1.5} floatIntensity={0.3}>
-            <group position={[-1.75, -0.15, 0.2]} rotation={[0.25, 0.55, -0.1]}>
+            <group position={[-1.35, -0.2, 0.3]} rotation={[0.25, 0.5, -0.08]} scale={0.85}>
               <mesh>
                 <boxGeometry args={[0.7, 0.05, 0.48]} />
                 <meshStandardMaterial color="#D8C5FF" roughness={0.4} />
               </mesh>
               <mesh position={[0, 0.24, -0.22]} rotation={[-0.25, 0, 0]}>
                 <boxGeometry args={[0.7, 0.46, 0.04]} />
-                <meshStandardMaterial color="#A9C9FF" roughness={0.3} />
+                <meshStandardMaterial color="#A9C9FF" emissive="#A9C9FF" emissiveIntensity={0.2} roughness={0.3} />
               </mesh>
             </group>
           </Float>
