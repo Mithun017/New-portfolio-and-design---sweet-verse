@@ -1,5 +1,6 @@
 import { PORTFOLIO } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 export function About() {
   const { about } = PORTFOLIO;
@@ -7,31 +8,35 @@ export function About() {
   return (
     <section
       id="about"
-      className="bg-[#FFF0F3] px-6 py-20 dark:bg-[#251D35]"
+      className="bg-[#FFF0F3]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#251D35]/80"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          label={about.label}
-          heading={about.heading}
-          subheading={about.caption}
-        />
+        <ScrollReveal>
+          <SectionHeading
+            label={about.label}
+            heading={about.heading}
+            subheading={about.caption}
+          />
+        </ScrollReveal>
 
         {/* Scrapbook Bento Grid */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+        <ScrollReveal delay={0.1} className="mt-10 grid gap-6 lg:mt-12 lg:grid-cols-12">
           {/* Polaroid Frame */}
           <div className="lg:col-span-4">
             <div className="relative rounded-3xl border-2 border-[#FFB7CE] bg-white p-5 shadow-pastel transition hover:-rotate-1 dark:border-[#C6A7FF]/40 dark:bg-[#30263F]">
               {/* Decorative pastel tape */}
               <div className="mx-auto -mt-8 mb-4 h-6 w-24 rotate-[-2deg] rounded-sm bg-[#FFF1D6]/90 shadow-sm dark:bg-[#C6A7FF]/40" />
-              <div className="flex aspect-square flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFD6E5] via-[#FFF1D6] to-[#D8C5FF] p-6 text-center dark:from-[#251D35] dark:to-[#30263F]">
-                <span className="font-fredoka text-6xl font-bold text-[#694437] dark:text-[#FF9BC1]">
-                  DR.
-                </span>
-                <p className="mt-2 font-caveat text-xl text-[#A83D68] dark:text-[#D3C4DA]">
-                  Dhivyadharshini R
-                </p>
+              <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br from-[#FFD6E5] via-[#FFF1D6] to-[#D8C5FF] dark:from-[#251D35] dark:to-[#30263F]">
+                <img
+                  src="/images/profile/dhivya.jpg"
+                  alt="Dhivyadharshini R"
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
-              <p className="mt-4 text-center font-caveat text-xl text-[#705F69] dark:text-[#D3C4DA]">
+              <p className="mt-4 text-center font-caveat text-2xl font-semibold text-[#A83D68] dark:text-[#FF9BC1]">
+                Dhivyadharshini R
+              </p>
+              <p className="text-center font-caveat text-lg text-[#705F69] dark:text-[#D3C4DA]">
                 AI &amp; Full Stack Developer
               </p>
             </div>
@@ -59,7 +64,7 @@ export function About() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

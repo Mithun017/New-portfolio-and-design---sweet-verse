@@ -1,6 +1,7 @@
 import { Briefcase, CheckCircle2 } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 export function Experience() {
   const { experience } = PORTFOLIO;
@@ -8,17 +9,19 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="bg-[#FFF0F3] px-6 py-20 dark:bg-[#251D35]"
+      className="bg-[#FFF0F3]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#251D35]/80"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          label={experience.label}
-          heading={experience.heading}
-          subheading={experience.subheading}
-        />
+        <ScrollReveal>
+          <SectionHeading
+            label={experience.label}
+            heading={experience.heading}
+            subheading={experience.subheading}
+          />
+        </ScrollReveal>
 
         {/* Winding Chocolate Sauce Timeline */}
-        <div className="relative mt-12 border-l-4 border-[#694437]/40 pl-6 sm:pl-10 dark:border-[#C6A7FF]/40">
+        <ScrollReveal delay={0.1} className="relative mt-10 border-l-4 border-[#694437]/40 pl-6 sm:mt-12 sm:pl-10 dark:border-[#C6A7FF]/40">
           {experience.items.map((exp) => (
             <div key={exp.id} className="relative pb-6">
               {/* Strawberry Milestone Dot */}
@@ -73,7 +76,7 @@ export function Experience() {
               </div>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

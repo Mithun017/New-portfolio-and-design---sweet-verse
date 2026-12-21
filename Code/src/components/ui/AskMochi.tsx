@@ -140,10 +140,13 @@ export function AskMochi() {
             className="flex items-center gap-2 border-t border-[#FFD6E5] p-3 dark:border-[#30263F]"
           >
             <input
+              id="ask-mochi-input"
+              name="ask-mochi"
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about Dhivya..."
+              aria-label="Ask Mochi a question"
               className="flex-1 rounded-full border border-[#FFD6E5] bg-white px-3.5 py-2 font-dm text-xs text-[#382C35] outline-none focus:border-[#A83D68] dark:border-[#30263F] dark:bg-[#171324] dark:text-[#FFF7FA]"
             />
             <button

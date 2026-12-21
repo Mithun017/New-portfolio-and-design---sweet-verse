@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import { Trophy } from "lucide-react";
 import { ACHIEVEMENTS, type Achievement } from "@/data/achievements";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { Modal } from "@/components/ui/Modal";
 
 export function Achievements({ onCelebrate }: { onCelebrate?: () => void }) {
@@ -12,25 +14,29 @@ export function Achievements({ onCelebrate }: { onCelebrate?: () => void }) {
   return (
     <section
       id="achievements"
-      className="bg-[#FFF0F3] px-6 py-20 dark:bg-[#251D35]"
+      className="bg-[#FFF0F3]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#251D35]/80"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          label="07 / ACHIEVEMENTS"
-          heading="Little Wins. Big Smiles."
-          subheading="Celebrating the milestones that shaped my journey."
-        />
+        <ScrollReveal>
+          <SectionHeading
+            label="07 / ACHIEVEMENTS"
+            heading="Little Wins. Big Smiles."
+            subheading="Celebrating the milestones that shaped my journey."
+          />
+        </ScrollReveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ScrollReveal delay={0.1} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ACHIEVEMENTS.map((item) => (
-            <button
+            <motion.button
               key={item.id}
               type="button"
+              whileHover={{ y: -6, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => {
                 setSelected(item);
                 onCelebrate?.();
               }}
-              className="group flex flex-col items-start rounded-3xl border border-[#FFD6E5] bg-[#FFF9F5] p-6 text-left shadow-pastel transition hover:-translate-y-1.5 dark:border-[#C6A7FF]/20 dark:bg-[#30263F]"
+              className="group flex flex-col items-start rounded-3xl border border-[#FFD6E5] bg-[#FFF9F5]/95 p-6 text-left shadow-pastel dark:border-[#C6A7FF]/20 dark:bg-[#30263F]/95"
             >
               <div className="flex w-full items-center justify-between">
                 <div
@@ -55,9 +61,9 @@ export function Achievements({ onCelebrate }: { onCelebrate?: () => void }) {
               <p className="mt-2 font-dm text-sm text-[#705F69] dark:text-[#D3C4DA]">
                 {item.description}
               </p>
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </ScrollReveal>
       </div>
 
       <Modal

@@ -1,6 +1,7 @@
-import { ExternalLink, Flame, Trophy, Code2 } from "lucide-react";
+import { ExternalLink, Flame, Code2 } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 export function CodingStats() {
   const { codingStats } = PORTFOLIO;
@@ -14,20 +15,22 @@ export function CodingStats() {
   ];
 
   return (
-    <section id="coding" className="bg-[#FFF9F5] px-6 py-20 dark:bg-[#171324]">
+    <section id="coding" className="bg-[#FFF9F5]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#171324]/80">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            label={codingStats.label}
-            heading={codingStats.heading}
-            subheading={codingStats.description}
-          />
-          <p className="font-caveat text-xl text-[#A83D68] dark:text-[#FF9BC1]">
-            {codingStats.decorativeText}
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading
+              label={codingStats.label}
+              heading={codingStats.heading}
+              subheading={codingStats.description}
+            />
+            <p className="font-caveat text-xl text-[#A83D68] dark:text-[#FF9BC1]">
+              {codingStats.decorativeText}
+            </p>
+          </div>
+        </ScrollReveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ScrollReveal delay={0.1} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {stats.map((s) => (
             <div
               key={s.label}
@@ -41,7 +44,7 @@ export function CodingStats() {
               </p>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#FFD6E5] bg-[#FFF0F3] p-6 dark:border-[#C6A7FF]/20 dark:bg-[#251D35]">
           <div className="flex items-center gap-3">

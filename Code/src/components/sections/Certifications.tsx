@@ -1,20 +1,23 @@
 import { Award } from "lucide-react";
 import { CERTIFICATIONS } from "@/data/certifications";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 export function Certifications() {
   return (
     <section
       id="certifications"
-      className="bg-[#FFF9F5] px-6 py-20 dark:bg-[#171324]"
+      className="bg-[#FFF9F5]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#171324]/80"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          label="08 / CERTIFICATIONS"
-          heading="Always Learning Something New."
-        />
+        <ScrollReveal>
+          <SectionHeading
+            label="08 / CERTIFICATIONS"
+            heading="Always Learning Something New."
+          />
+        </ScrollReveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ScrollReveal delay={0.1} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {CERTIFICATIONS.map((cert) => (
             <div
               key={cert.id}
@@ -39,7 +42,7 @@ export function Certifications() {
               </p>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -1,17 +1,20 @@
 import { Compass } from "lucide-react";
 import { RESEARCH_ISLANDS } from "@/data/research";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 export function Research() {
   return (
-    <section id="research" className="bg-[#FFF0F3] px-6 py-20 dark:bg-[#251D35]">
+    <section id="research" className="bg-[#FFF0F3]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#251D35]/80">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          label="09 / CURRENT FOCUS"
-          heading="What's Cooking in My Mind?"
-        />
+        <ScrollReveal>
+          <SectionHeading
+            label="09 / CURRENT FOCUS"
+            heading="What's Cooking in My Mind?"
+          />
+        </ScrollReveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <ScrollReveal delay={0.1} className="mt-10 grid gap-6 md:grid-cols-2">
           {RESEARCH_ISLANDS.map((island) => (
             <div
               key={island.id}
@@ -45,7 +48,7 @@ export function Research() {
               </div>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

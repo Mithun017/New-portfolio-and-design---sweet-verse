@@ -1,16 +1,19 @@
 import { GraduationCap, MapPin, BookOpen } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 export function Education() {
   const { education } = PORTFOLIO;
 
   return (
-    <section id="education" className="bg-[#FFF9F5] px-6 py-20 dark:bg-[#171324]">
+    <section id="education" className="bg-[#FFF9F5]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#171324]/80">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading label={education.label} heading={education.heading} />
+        <ScrollReveal>
+          <SectionHeading label={education.label} heading={education.heading} />
+        </ScrollReveal>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+        <ScrollReveal delay={0.1} className="mt-10 grid gap-6 lg:grid-cols-12">
           <div className="rounded-3xl border border-[#FFD6E5] bg-white p-6 shadow-pastel sm:p-8 lg:col-span-7 dark:border-[#C6A7FF]/20 dark:bg-[#251D35]">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-3">
@@ -57,7 +60,7 @@ export function Education() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

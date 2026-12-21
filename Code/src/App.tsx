@@ -1,9 +1,8 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import { LoadingScreen } from "@/components/animations/LoadingScreen";
 import { Confetti } from "@/components/animations/Confetti";
+import { BackgroundScene } from "@/components/three/BackgroundScene";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -21,10 +20,11 @@ import { RecruiterMode } from "@/components/ui/RecruiterMode";
 import { AskMochi } from "@/components/ui/AskMochi";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export default function HomePage() {
+export default function App() {
   const [isDark, setIsDark] = useState(false);
   const [recruiterOpen, setRecruiterOpen] = useState(false);
   const [confettiActive, setConfettiActive] = useState(false);
+  const [skipFocused, setSkipFocused] = useState(false);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -53,33 +53,48 @@ export default function HomePage() {
 
   return (
     <>
+      <a
+        href="#main-content"
+        onFocus={() => setSkipFocused(true)}
+        onBlur={() => setSkipFocused(false)}
+        style={{
+          opacity: skipFocused ? 1 : 0,
+          pointerEvents: skipFocused ? "auto" : "none",
+        }}
+        className="fixed left-4 top-4 z-50 rounded-full bg-[#A83D68] px-4 py-2 text-xs font-semibold text-white"
+      >
+        Skip to content
+      </a>
+      <BackgroundScene isDark={isDark} />
       <LoadingScreen />
       <Confetti active={confettiActive} onDone={() => setConfettiActive(false)} />
 
-      <Navbar
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-        onOpenRecruiter={() => setRecruiterOpen(true)}
-      />
-
-      <main id="main-content">
-        <Hero
+      <div className="relative z-10">
+        <Navbar
           isDark={isDark}
-          onEasterEggConfetti={() => setConfettiActive(true)}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          onOpenRecruiter={() => setRecruiterOpen(true)}
         />
-        <About />
-        <Education />
-        <Experience />
-        <Skills />
-        <Projects />
-        <CodingStats />
-        <Achievements onCelebrate={() => setConfettiActive(true)} />
-        <Certifications />
-        <Research />
-        <Contact />
-      </main>
 
-      <Footer />
+        <main id="main-content">
+          <Hero
+            isDark={isDark}
+            onEasterEggConfetti={() => setConfettiActive(true)}
+          />
+          <About />
+          <Education />
+          <Experience />
+          <Skills isDark={isDark} />
+          <Projects />
+          <CodingStats />
+          <Achievements onCelebrate={() => setConfettiActive(true)} />
+          <Certifications />
+          <Research />
+          <Contact />
+        </main>
+
+        <Footer />
+      </div>
 
       <RecruiterMode open={recruiterOpen} onClose={() => setRecruiterOpen(false)} />
       <AskMochi />

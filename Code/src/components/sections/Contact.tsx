@@ -7,10 +7,11 @@ import { Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { contactSchema, type ContactFormValues } from "@/lib/validation";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const showPhone = process.env.NEXT_PUBLIC_SHOW_PHONE === "true";
+  const showPhone = import.meta.env.VITE_SHOW_PHONE === "true";
 
   const {
     register,
@@ -23,30 +24,26 @@ export function Contact() {
 
   const onSubmit = async (data: ContactFormValues) => {
     setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error("Failed");
-      setStatus("sent");
-      reset();
-    } catch {
-      setStatus("error");
-    }
+    const mailtoUrl = `mailto:${PORTFOLIO.contact.email}?subject=${encodeURIComponent(
+      `[SweetVerse] ${data.subject}`
+    )}&body=${encodeURIComponent(`From: ${data.name} (${data.email})\n\n${data.message}`)}`;
+    window.location.href = mailtoUrl;
+    setStatus("sent");
+    reset();
   };
 
   return (
-    <section id="contact" className="bg-[#FFF9F5] px-6 py-20 dark:bg-[#171324]">
+    <section id="contact" className="bg-[#FFF9F5]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#171324]/80">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          label={PORTFOLIO.contact.label}
-          heading={PORTFOLIO.contact.heading}
-          subheading={PORTFOLIO.contact.description}
-        />
+        <ScrollReveal>
+          <SectionHeading
+            label={PORTFOLIO.contact.label}
+            heading={PORTFOLIO.contact.heading}
+            subheading={PORTFOLIO.contact.description}
+          />
+        </ScrollReveal>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
+        <ScrollReveal delay={0.1} className="mt-12 grid gap-8 lg:grid-cols-12">
           {/* Contact Info */}
           <div className="space-y-5 lg:col-span-5">
             <div className="rounded-3xl border border-[#FFD6E5] bg-[#FFF0F3] p-6 shadow-pastel dark:border-[#C6A7FF]/20 dark:bg-[#251D35]">
@@ -111,10 +108,15 @@ export function Contact() {
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block font-jakarta text-xs font-semibold text-[#382C35] dark:text-[#FFF7FA]">
+                    <label
+                      htmlFor="contact-name"
+                      className="mb-1 block font-jakarta text-xs font-semibold text-[#382C35] dark:text-[#FFF7FA]"
+                    >
                       Your Name
                     </label>
                     <input
+                      id="contact-name"
+                      autoComplete="name"
                       {...register("name")}
                       placeholder="Your Name"
                       className="w-full rounded-2xl border border-[#FFD6E5] bg-[#FFF9F5] px-4 py-2.5 font-dm text-sm text-[#382C35] outline-none focus:border-[#A83D68] dark:border-[#30263F] dark:bg-[#171324] dark:text-[#FFF7FA]"
@@ -124,10 +126,15 @@ export function Contact() {
                     )}
                   </div>
                   <div>
-                    <label className="mb-1 block font-jakarta text-xs font-semibold text-[#382C35] dark:text-[#FFF7FA]">
+                    <label
+                      htmlFor="contact-email"
+                      className="mb-1 block font-jakarta text-xs font-semibold text-[#382C35] dark:text-[#FFF7FA]"
+                    >
                       Email Address
                     </label>
                     <input
+                      id="contact-email"
+                      autoComplete="email"
                       {...register("email")}
                       type="email"
                       placeholder="you@example.com"
@@ -140,10 +147,14 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-jakarta text-xs font-semibold text-[#382C35] dark:text-[#FFF7FA]">
+                  <label
+                    htmlFor="contact-subject"
+                    className="mb-1 block font-jakarta text-xs font-semibold text-[#382C35] dark:text-[#FFF7FA]"
+                  >
                     Subject
                   </label>
                   <input
+                    id="contact-subject"
                     {...register("subject")}
                     placeholder="Internship / Collaboration / Hello!"
                     className="w-full rounded-2xl border border-[#FFD6E5] bg-[#FFF9F5] px-4 py-2.5 font-dm text-sm text-[#382C35] outline-none focus:border-[#A83D68] dark:border-[#30263F] dark:bg-[#171324] dark:text-[#FFF7FA]"
@@ -154,10 +165,14 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-jakarta text-xs font-semibold text-[#382C35] dark:text-[#FFF7FA]">
+                  <label
+                    htmlFor="contact-message"
+                    className="mb-1 block font-jakarta text-xs font-semibold text-[#382C35] dark:text-[#FFF7FA]"
+                  >
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
                     {...register("message")}
                     rows={4}
                     placeholder="Write your sweet message here..."
@@ -195,7 +210,7 @@ export function Contact() {
               </form>
             )}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

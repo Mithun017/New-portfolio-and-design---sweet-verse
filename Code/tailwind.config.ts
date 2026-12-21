@@ -3,18 +3,17 @@ import type { Config } from "tailwindcss";
 const config: Config = {
   darkMode: "class",
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        fredoka: ["var(--font-fredoka)", "sans-serif"],
-        jakarta: ["var(--font-jakarta)", "sans-serif"],
-        dm: ["var(--font-dm)", "sans-serif"],
-        caveat: ["var(--font-caveat)", "cursive"],
-        mono: ["var(--font-mono)", "monospace"],
+        fredoka: ["Fredoka", "sans-serif"],
+        jakarta: ["Plus Jakarta Sans", "sans-serif"],
+        dm: ["DM Sans", "sans-serif"],
+        caveat: ["Caveat", "cursive"],
+        mono: ["JetBrains Mono", "monospace"],
       },
       colors: {
         vanilla: {

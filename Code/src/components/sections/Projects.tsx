@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import { ExternalLink, ChevronDown, ChevronUp, Layers } from "lucide-react";
 import {
   FEATURED_PROJECTS,
@@ -9,6 +10,7 @@ import {
   type FeaturedProject,
 } from "@/data/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { Modal } from "@/components/ui/Modal";
 
 export function Projects() {
@@ -18,24 +20,28 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="bg-[#FFF0F3] px-6 py-20 dark:bg-[#251D35]"
+      className="bg-[#FFF0F3]/80 px-4 py-16 backdrop-blur-[2px] sm:px-6 sm:py-20 dark:bg-[#251D35]/80"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          label="05 / FEATURED PROJECTS"
-          heading="Things I've Made with Love and Logic."
-          subheading="A collection of intelligent systems, creative experiments and full-stack applications."
-        />
+        <ScrollReveal>
+          <SectionHeading
+            label="05 / FEATURED PROJECTS"
+            heading="Things I've Made with Love and Logic."
+            subheading="A collection of intelligent systems, creative experiments and full-stack applications."
+          />
+        </ScrollReveal>
 
         {/* Featured Projects */}
         <div className="mt-12 space-y-8">
           {FEATURED_PROJECTS.map((project, idx) => {
             const isEven = idx % 2 === 1;
             return (
-              <article
-                key={project.id}
-                className="grid items-center gap-6 rounded-3xl border border-[#FFD6E5] bg-[#FFF9F5] p-6 shadow-pastel transition hover:-translate-y-1 sm:p-8 lg:grid-cols-12 dark:border-[#C6A7FF]/20 dark:bg-[#30263F]"
-              >
+              <ScrollReveal key={project.id} delay={idx * 0.06}>
+                <motion.article
+                  whileHover={{ y: -4 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  className="grid items-center gap-6 rounded-3xl border border-[#FFD6E5] bg-[#FFF9F5]/95 p-6 shadow-pastel sm:p-8 lg:grid-cols-12 dark:border-[#C6A7FF]/20 dark:bg-[#30263F]/95"
+                >
                 {/* Visual Preview Card */}
                 <div
                   className={`flex min-h-[220px] flex-col justify-between rounded-2xl p-6 lg:col-span-5 ${
@@ -113,7 +119,8 @@ export function Projects() {
                     )}
                   </div>
                 </div>
-              </article>
+                </motion.article>
+              </ScrollReveal>
             );
           })}
         </div>
