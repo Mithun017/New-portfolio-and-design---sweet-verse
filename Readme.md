@@ -1,7 +1,8 @@
 # Dhivya's SweetVerse — Interactive 3D Personal Portfolio
 
 > **A Little Sweetness. A Lot of Intelligence.**  
-> An interactive 3D personal portfolio for **Dhivyadharshini R** (AI & Data Science Undergraduate, Generative AI Enthusiast, and Full Stack Developer), built with Next.js App Router, React, TypeScript, Tailwind CSS, and Three.js / React Three Fiber.
+> **Live Portfolio:** [https://dhivyadharshini-verse.vercel.app/](https://dhivyadharshini-verse.vercel.app/)  
+> An interactive 3D personal portfolio for **Dhivyadharshini R** (AI & Data Science Undergraduate, Generative AI Enthusiast, and Full Stack Developer), built with React, Vite, TypeScript, Tailwind CSS, and Three.js / React Three Fiber.
 
 ---
 
@@ -113,4 +114,6 @@ See `Code/.env.example`:
 
 ## Deployment
 
-Deploy the `Code/` directory to **Vercel** (set the Root Directory to `Code` in Vercel project settings) and configure the environment variables above.
+Live at: [https://dhivyadharshini-verse.vercel.app/](https://dhivyadharshini-verse.vercel.app/)
+
+Deploy the `Code/` directory to **Vercel** (set the Root Directory to `Code` and Framework Preset to `Vite` in Vercel project settings).
