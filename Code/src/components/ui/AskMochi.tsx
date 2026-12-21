@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Trash2, Send } from "lucide-react";
 import {
   ASSISTANT_SUGGESTED_QUESTIONS,
@@ -26,6 +26,11 @@ export function AskMochi() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, open]);
 
   const handleAsk = (question: string) => {
     const trimmed = question.trim();
@@ -89,7 +94,10 @@ export function AskMochi() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 space-y-3 overflow-y-auto p-4 font-dm text-xs">
+          <div
+            data-lenis-prevent
+            className="flex-1 space-y-3 overflow-y-auto p-4 font-dm text-xs"
+          >
             {messages.map((m) => (
               <div
                 key={m.id}
@@ -115,10 +123,14 @@ export function AskMochi() {
                 )}
               </div>
             ))}
+            <div ref={messagesEndRef} />
           </div>
 
           {/* Suggested Questions */}
-          <div className="flex gap-1.5 overflow-x-auto border-t border-[#FFD6E5]/60 px-3 py-2 dark:border-[#30263F]">
+          <div
+            data-lenis-prevent
+            className="flex gap-1.5 overflow-x-auto border-t border-[#FFD6E5]/60 px-3 py-2 dark:border-[#30263F]"
+          >
             {ASSISTANT_SUGGESTED_QUESTIONS.slice(0, 4).map((q) => (
               <button
                 key={q}

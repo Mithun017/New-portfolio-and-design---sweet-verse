@@ -38,6 +38,7 @@ export function Modal({
       onClick={onClose}
     >
       <div
+        data-lenis-prevent
         className={`relative max-h-[88vh] w-full ${maxWidth} overflow-y-auto rounded-3xl border border-[#FFB7CE]/60 bg-[#FFF9F5] p-6 shadow-pastel-lg sm:p-8 dark:border-[#C6A7FF]/30 dark:bg-[#251D35]`}
         onClick={(e) => e.stopPropagation()}
       >
