@@ -14,9 +14,19 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: "GenAI Hackathon Finalist",
     organizer: "iamneo",
     description:
-      "Reached the finalist stage of the GenAI Hackathon, exploring practical applications of Generative AI.",
+      "Selected as a finalist in the GenAI Hackathon organized by iamneo, exploring innovative applications of Generative Artificial Intelligence.",
     accentHex: "#D8C5FF",
     badge: "Finalist",
+  },
+  {
+    id: "women-who-master",
+    title: "Women Who Master Hackathon",
+    subtitle: "Second Round Qualifier",
+    organizer: "Logitech",
+    description:
+      "Shortlisted for the second round of the Women Who Master Hackathon, an initiative by Logitech.",
+    accentHex: "#FFB7CE",
+    badge: "Second Round",
   },
   {
     id: "sakthi-hackathon",
@@ -24,23 +34,23 @@ export const ACHIEVEMENTS: Achievement[] = [
     subtitle: "Second Round Qualifier",
     organizer: "Dr. Mahalingam College of Engineering and Technology",
     description:
-      "Qualified for the second round with the project Smart Air Quality and Health Companion.",
+      "Shortlisted for the second round of the Sakthi Hackathon with the Smart Air Quality and Health Companion project.",
     accentHex: "#BCEAD5",
     badge: "Qualifier",
   },
   {
     id: "coding-problems",
-    title: "1,650+ Coding Problems Solved",
+    title: "1,660+ Programming Problems Solved",
     description:
-      "Consistent algorithmic problem-solving practice across LeetCode and SkillRack.",
+      "Solved over 1,660 programming problems across LeetCode (360+) and SkillRack (1,300+) through consistent algorithmic practice.",
     accentHex: "#FFB7CE",
-    badge: "1,650+ Solved",
+    badge: "1,660+ Solved",
   },
   {
     id: "leetcode-rating",
     title: "LeetCode Contest Rating — 1689",
     description:
-      "Developed competitive programming skills through algorithmic challenges and coding contests.",
+      "Achieved a LeetCode contest rating of 1689 through competitive programming and algorithmic problem-solving.",
     accentHex: "#A9C9FF",
     badge: "1689 Rating",
   },

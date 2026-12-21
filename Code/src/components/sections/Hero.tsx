@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown, Github, Code2, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Code2, Mail, Sparkles } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { HeroScene } from "@/components/three/HeroScene";
 import { MeltingTransition } from "@/components/animations/MeltingTransition";
@@ -90,6 +90,15 @@ export function Hero({ isDark, onEasterEggConfetti }: HeroProps) {
               <Github className="h-4 w-4" />
             </a>
             <a
+              href={PORTFOLIO.contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="rounded-full border border-[#FFD6E5] bg-white p-2.5 text-[#382C35] shadow-sm transition hover:-translate-y-0.5 dark:border-[#30263F] dark:bg-[#251D35] dark:text-[#FFF7FA]"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+            <a
               href={PORTFOLIO.contact.leetcode}
               target="_blank"
               rel="noreferrer"
@@ -116,7 +125,7 @@ export function Hero({ isDark, onEasterEggConfetti }: HeroProps) {
           <div className="pointer-events-none mt-2 grid grid-cols-3 gap-3 sm:mt-0">
             <div className="rounded-2xl border border-white/60 bg-white/75 p-3 text-center shadow-pastel backdrop-blur-md dark:border-[#C6A7FF]/20 dark:bg-[#30263F]/80">
               <p className="font-fredoka text-xl font-bold text-[#A83D68] dark:text-[#FF9BC1]">
-                1,650+
+                1,660+
               </p>
               <p className="font-dm text-[11px] text-[#705F69] dark:text-[#D3C4DA]">
                 Problems Solved
@@ -132,7 +141,7 @@ export function Hero({ isDark, onEasterEggConfetti }: HeroProps) {
             </div>
             <div className="rounded-2xl border border-white/60 bg-white/75 p-3 text-center shadow-pastel backdrop-blur-md dark:border-[#C6A7FF]/20 dark:bg-[#30263F]/80">
               <p className="font-fredoka text-xl font-bold text-[#382C35] dark:text-[#A8E8D1]">
-                8.16
+                8.1 / 10
               </p>
               <p className="font-dm text-[11px] text-[#705F69] dark:text-[#D3C4DA]">CGPA</p>
             </div>

@@ -1,4 +1,4 @@
-import { Briefcase, CheckCircle2 } from "lucide-react";
+import { Briefcase, CheckCircle2, ExternalLink } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
@@ -38,13 +38,26 @@ export function Experience() {
                         {exp.role}
                       </h3>
                       <p className="font-jakarta text-sm font-semibold text-[#A83D68] dark:text-[#FF9BC1]">
-                        {exp.company} • {exp.type}
+                        {exp.company} • {exp.type} • {exp.year}
+                      </p>
+                      <p className="font-dm text-xs text-[#705F69] dark:text-[#D3C4DA]">
+                        {exp.domain}
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#FFF1D6] px-4 py-1 font-mono text-xs font-semibold text-[#694437] dark:bg-[#251D35] dark:text-[#A8E8D1]">
-                    {exp.project}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-[#FFF1D6] px-4 py-1 font-mono text-xs font-semibold text-[#694437] dark:bg-[#251D35] dark:text-[#A8E8D1]">
+                      {exp.project}
+                    </span>
+                    <a
+                      href={exp.projectUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#A83D68] px-3.5 py-1 font-jakarta text-xs font-semibold text-white transition hover:opacity-90 dark:bg-[#FF9BC1] dark:text-[#171324]"
+                    >
+                      View Project <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
                 </div>
 
                 <p className="mt-4 font-dm text-base leading-relaxed text-[#705F69] dark:text-[#D3C4DA]">

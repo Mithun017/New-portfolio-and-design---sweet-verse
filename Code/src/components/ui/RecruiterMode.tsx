@@ -24,9 +24,9 @@ export function RecruiterMode({
               {PORTFOLIO.title}
             </p>
             <p className="mt-1 flex items-center gap-1.5 text-xs text-[#705F69] dark:text-[#D3C4DA]">
-              <MapPin className="h-3.5 w-3.5" /> {PORTFOLIO.about.details.location} •{" "}
+              <MapPin className="h-3.5 w-3.5" /> {PORTFOLIO.contact.location} •{" "}
               {PORTFOLIO.education.institution} ({PORTFOLIO.education.duration}) • CGPA:{" "}
-              {PORTFOLIO.education.cgpa}
+              {PORTFOLIO.education.cgpa} • HSC: {PORTFOLIO.education.school.percentage}
             </p>
           </div>
           <div className="flex flex-wrap gap-2 print:hidden">
@@ -66,17 +66,19 @@ export function RecruiterMode({
         {/* Experience */}
         <div>
           <h5 className="mb-2 flex items-center gap-2 font-jakarta text-xs font-bold uppercase tracking-wider text-[#705F69] dark:text-[#D3C4DA]">
-            <Briefcase className="h-4 w-4 text-[#A83D68]" /> Internship Experience
+            <Briefcase className="h-4 w-4 text-[#A83D68]" /> Internship Experience (2)
           </h5>
-          {PORTFOLIO.experience.items.map((exp) => (
-            <div key={exp.id} className="rounded-xl border border-[#FFD6E5] p-4 dark:border-[#30263F]">
-              <p className="font-semibold">
-                {exp.role} — {exp.company}
-              </p>
-              <p className="text-xs text-[#A83D68] dark:text-[#FF9BC1]">{exp.project}</p>
-              <p className="mt-1.5 text-xs text-[#705F69] dark:text-[#D3C4DA]">{exp.description}</p>
-            </div>
-          ))}
+          <div className="space-y-3">
+            {PORTFOLIO.experience.items.map((exp) => (
+              <div key={exp.id} className="rounded-xl border border-[#FFD6E5] p-4 dark:border-[#30263F]">
+                <p className="font-semibold">
+                  {exp.year} — {exp.role}, {exp.company}
+                </p>
+                <p className="text-xs text-[#A83D68] dark:text-[#FF9BC1]">{exp.project}</p>
+                <p className="mt-1.5 text-xs text-[#705F69] dark:text-[#D3C4DA]">{exp.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Featured Projects */}
@@ -110,7 +112,7 @@ export function RecruiterMode({
             <Award className="h-4 w-4 text-[#A83D68]" />
             <span>
               {PORTFOLIO.codingStats.totalSolved} Problems Solved • LeetCode Rating{" "}
-              {PORTFOLIO.codingStats.leetcodeRating} • GenAI Hackathon Finalist
+              {PORTFOLIO.codingStats.leetcodeRating} • GenAI Hackathon Finalist • Women Who Master 2nd Round
             </span>
           </div>
           <div className="flex gap-3 text-xs font-semibold">
@@ -121,6 +123,14 @@ export function RecruiterMode({
               className="text-[#A83D68] hover:underline dark:text-[#FF9BC1]"
             >
               GitHub
+            </a>
+            <a
+              href={PORTFOLIO.contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#A83D68] hover:underline dark:text-[#FF9BC1]"
+            >
+              LinkedIn
             </a>
             <a
               href={PORTFOLIO.contact.leetcode}

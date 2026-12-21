@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Github, Linkedin, Code2 } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { contactSchema, type ContactFormValues } from "@/lib/validation";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -65,6 +65,32 @@ export function Contact() {
                   <MapPin className="h-4 w-4 text-[#A83D68]" />
                   {PORTFOLIO.contact.location}
                 </p>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  <a
+                    href={PORTFOLIO.contact.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#382C35] shadow-sm transition hover:bg-[#FFD6E5] dark:bg-[#30263F] dark:text-[#FFF7FA]"
+                  >
+                    <Github className="h-3.5 w-3.5" /> GitHub
+                  </a>
+                  <a
+                    href={PORTFOLIO.contact.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#382C35] shadow-sm transition hover:bg-[#FFD6E5] dark:bg-[#30263F] dark:text-[#FFF7FA]"
+                  >
+                    <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+                  </a>
+                  <a
+                    href={PORTFOLIO.contact.leetcode}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#382C35] shadow-sm transition hover:bg-[#FFD6E5] dark:bg-[#30263F] dark:text-[#FFF7FA]"
+                  >
+                    <Code2 className="h-3.5 w-3.5" /> LeetCode
+                  </a>
+                </div>
               </div>
             </div>
 

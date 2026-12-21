@@ -34,13 +34,32 @@ export function Education() {
               </span>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-4 font-dm text-sm text-[#705F69] dark:text-[#D3C4DA]">
+            <div className="mt-5 flex flex-wrap gap-3 font-dm text-sm text-[#705F69] dark:text-[#D3C4DA]">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-[#A83D68]" /> {education.location}
               </span>
               <span className="rounded-full bg-[#BCEAD5]/50 px-3 py-0.5 font-semibold text-[#382C35] dark:bg-[#30263F] dark:text-[#A8E8D1]">
                 CGPA: {education.cgpa}
               </span>
+              <span className="rounded-full bg-[#FFF1D6]/80 px-3 py-0.5 font-semibold text-[#694437] dark:bg-[#30263F] dark:text-[#D3C4DA]">
+                {education.progress}
+              </span>
+            </div>
+
+            <div className="mt-6 border-t border-[#FFD6E5] pt-5 dark:border-[#30263F]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-fredoka text-lg font-bold text-[#382C35] dark:text-[#FFF7FA]">
+                    {education.school.institution}
+                  </p>
+                  <p className="font-jakarta text-xs font-semibold text-[#A83D68] dark:text-[#FF9BC1]">
+                    {education.school.qualification} • {education.school.percentage}
+                  </p>
+                </div>
+                <span className="rounded-full bg-[#FFF1D6] px-3 py-1 font-mono text-xs font-bold text-[#694437] dark:bg-[#30263F] dark:text-[#A8E8D1]">
+                  {education.school.duration}
+                </span>
+              </div>
             </div>
           </div>
 

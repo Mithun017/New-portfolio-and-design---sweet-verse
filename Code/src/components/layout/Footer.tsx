@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Github, Code2, Mail } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Code2, Mail } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { scrollToSection } from "@/lib/utils";
 
@@ -29,6 +29,15 @@ export function Footer() {
             className="rounded-full bg-white/80 p-3 text-[#382C35] shadow-sm transition hover:-translate-y-1 dark:bg-[#30263F] dark:text-[#FFF7FA]"
           >
             <Github className="h-5 w-5" />
+          </a>
+          <a
+            href={PORTFOLIO.contact.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="rounded-full bg-white/80 p-3 text-[#382C35] shadow-sm transition hover:-translate-y-1 dark:bg-[#30263F] dark:text-[#FFF7FA]"
+          >
+            <Linkedin className="h-5 w-5" />
           </a>
           <a
             href={PORTFOLIO.contact.leetcode}
